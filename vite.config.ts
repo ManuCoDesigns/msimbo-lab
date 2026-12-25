@@ -38,6 +38,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         globIgnores: ['pyodide/**'],
         navigateFallback: '/index.html',
+        // Server routes such as /api/grade must reach Netlify, not the cached app page.
+        navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
           {
             // Python runtime: cached on first use, then works with no internet.
