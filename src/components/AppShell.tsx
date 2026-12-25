@@ -108,10 +108,10 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
         </div>
       </header>
 
-      <main className={clsx('mx-auto px-4 sm:px-6 lg:px-10 pt-6 lg:pt-10 pb-28 lg:pb-16', wide ? 'max-w-[1500px]' : 'max-w-[1120px]')}>{children}</main>
+      <main className={clsx('mx-auto px-4 sm:px-6 lg:px-10 pt-6 lg:pt-10 pb-28 lg:pb-16 app-main', wide ? 'max-w-[1500px]' : 'max-w-[1120px]')}>{children}</main>
 
       {/* Mobile tab bar */}
-      <nav className="lg:hidden print:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-3 border-t border-rule bg-sheet/95 backdrop-blur pb-[env(safe-area-inset-bottom)]" aria-label="Main">
+      <nav className="lg:hidden print:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-3 border-t border-rule bg-sheet/95 backdrop-blur pb-[env(safe-area-inset-bottom)]" aria-label="Main" data-bottom-nav>
         {nav.map((n) => (
           <Link
             key={n.to}

@@ -48,7 +48,7 @@ export default function WelcomeDemo() {
   const working = status === 'loading' || status === 'marking'
 
   return (
-    <div className="relative max-w-[540px]">
+    <div className="relative max-w-[540px] pt-10 sm:pt-0">
       <div className="ruled rounded-[14px] border border-rule shadow-[var(--shadow-lift)] overflow-hidden">
         <div className="pl-[40px]">
           <CodeEditor value={code} onChange={(v) => { setCode(v); setResults(null) }} onSubmit={mark} onRun={mark} label="Try-it code: grade calculator" className="bg-transparent [&_.cm-gutters]:!border-r-0" />
@@ -78,14 +78,14 @@ export default function WelcomeDemo() {
         </ul>
         {failure && <p className="pl-[54px] pr-5 pb-4 text-[13.5px] text-margin bg-sheet/70">{failure}</p>}
       </div>
-      <div className="absolute -right-2 sm:-right-8 -top-6 rotate-[-6deg] text-center pointer-events-none" aria-hidden="true">
+      <div className="absolute right-1 sm:-right-8 -top-3 sm:-top-6 rotate-[-4deg] sm:rotate-[-6deg] text-right sm:text-center pointer-events-none" aria-hidden="true">
         {results ? (
           <>
-            <span className={clsx('hand block text-[44px] leading-none', all ? 'text-tick' : 'text-margin')}>{passed}/{results.length}</span>
-            <span className={clsx('hand block text-[22px] max-w-[160px]', all ? 'text-tick' : 'text-margin')}>{all ? 'Excellent!' : 'Fix it so 120 is invalid'}</span>
+            <span className={clsx('hand inline sm:block text-[34px] sm:text-[44px] leading-none', all ? 'text-tick' : 'text-margin')}>{passed}/{results.length}</span>
+            <span className={clsx('hand inline sm:block ml-2 sm:ml-0 text-[20px] sm:text-[22px] sm:max-w-[160px]', all ? 'text-tick' : 'text-margin')}>{all ? 'Excellent!' : 'Fix it so 120 is invalid'}</span>
           </>
         ) : (
-          <span className="hand block text-[24px] text-pen max-w-[170px] leading-tight">Try it: press Mark my code</span>
+          <span className="hand block text-[22px] sm:text-[24px] text-pen whitespace-nowrap sm:whitespace-normal sm:max-w-[170px] leading-tight">Try it: press Mark my code</span>
         )}
       </div>
     </div>

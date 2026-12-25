@@ -9,7 +9,7 @@ const WelcomeDemo = lazy(() => import('../components/WelcomeDemo'))
 
 export function Welcome() {
   return (
-    <div className="min-h-dvh flex flex-col">
+    <div className="min-h-dvh flex flex-col welcome-page">
       <header className="h-16 flex items-center px-5 sm:px-8">
         <Logo />
       </header>

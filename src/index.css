@@ -196,3 +196,10 @@
 .pulse-dot {
   animation: pulse-dot 1.2s ease-in-out infinite;
 }
+
+/* Room for the host's badge (see main.tsx). The nav keeps its look; the strip under its tabs holds the badge. */
+.host-badge [data-bottom-nav] { padding-bottom: calc(env(safe-area-inset-bottom) + 68px); }
+.host-badge .app-main { padding-bottom: calc(7rem + 68px); }
+.host-badge .welcome-page { padding-bottom: 76px; }
+@media (min-width: 1024px) { .host-badge .app-main { padding-bottom: 6.5rem; } }
+@media print { .host-badge .app-main { padding-bottom: 0; } }
