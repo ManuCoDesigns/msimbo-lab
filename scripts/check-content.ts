@@ -6,7 +6,10 @@
 import { loadPyodide } from 'pyodide'
 import { HARNESS_PY, type TestResult } from '../src/grading/harness'
 import { allExercises } from '../src/content'
-import { grade10Private } from '../content-private/grade10.private'
+import { grade10Private as basePrivate } from '../content-private/grade10.private'
+import { grade10ExtraPrivate } from '../content-private/grade10.extra.private'
+
+const grade10Private = [...basePrivate, ...grade10ExtraPrivate]
 
 const py = await loadPyodide()
 py.runPython(HARNESS_PY)

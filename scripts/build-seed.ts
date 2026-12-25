@@ -4,7 +4,10 @@
  */
 import { writeFileSync } from 'node:fs'
 import { grades } from '../src/content'
-import { grade10Private } from '../content-private/grade10.private'
+import { grade10Private as basePrivate } from '../content-private/grade10.private'
+import { grade10ExtraPrivate } from '../content-private/grade10.extra.private'
+
+const grade10Private = [...basePrivate, ...grade10ExtraPrivate]
 
 const q = (v: string | null | undefined) => (v == null ? 'null' : `'${v.replace(/'/g, "''")}'`)
 const j = (v: unknown) => `${q(JSON.stringify(v))}::jsonb`

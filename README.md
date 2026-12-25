@@ -8,7 +8,7 @@ A Python coding lab for Kenyan Senior School Computer Science (Grade 10, with Gr
 
 | Area | What works |
 | --- | --- |
-| Curriculum | Grade 10 Strand 3.0 Software Development: 6 sub-strands, 8 lessons with runnable examples, 27 auto-graded exercises (72 checks, including hidden ones). Strands 1.0 and 2.0 listed with learning outcomes; quizzes come next. |
+| Curriculum | Grade 10 Strand 3.0 Software Development: 6 sub-strands, 8 lessons with runnable examples, 48 auto-graded exercises, at least 8 per sub-strand (174 checks, including hidden ones). Strands 1.0 and 2.0 listed with learning outcomes; quizzes come next. |
 | Coding | CodeMirror 6 editor, Python 3 (Pyodide) in a Web Worker, `input()` from a Program input box, 5-second limit for endless loops, error line highlighted, plain-English explanations of common errors. |
 | Marking | Visible checks run in the browser instantly. With accounts connected, the `/api/grade` Netlify Function (Node.js + Pyodide) re-runs every check, hidden ones included, and records the official score. |
 | CBC levels | EE / ME / AE / BE per sub-strand from best scores, challenge exercises and hint use. Same rules in the browser (`src/lib/cbc.ts`) and the database (`recompute_competency`). Teachers can override with a reason. |

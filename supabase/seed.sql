@@ -122,6 +122,148 @@ insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.
 print("Python is fun.")
 ')
   on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.1-E04', '10-3.1/first-programs', 'Comment it out', 'core', 'This program prints one line too many. **Don''t delete it**: turn the wrong line into a comment with `#` so Python skips it.
+
+The output should be:
+
+```
+Python is a programming language.
+It is used in schools all over Kenya.
+```', 'print("Python is a programming language.")
+print("Python is a kind of snake only.")
+print("It is used in schools all over Kenya.")
+', null, '["A line that starts with # is a comment. Python ignores it.","Put # at the start of the second line."]'::jsonb, 3)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E04', 't1', 'io', 'Prints the two correct lines', '', null, 'Python is a programming language.
+It is used in schools all over Kenya.', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E04', 'h1', 'assert', 'The wrong line is kept as a comment', null, null, null, 'assert "#" in __source__ and "snake" in __source__, "Comment the line out with # instead of deleting it"', true, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.1-E04', 'print("Python is a programming language.")
+# print("Python is a kind of snake only.")
+print("It is used in schools all over Kenya.")
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.1-E05', '10-3.1/first-programs', 'Canteen receipt', 'core', 'Read the name of an item and its price, then print a two-line receipt.
+
+**Input:** two lines: the item, then the price.
+**Output:**
+
+```
+Item: <item>
+Price: KSh <price>
+```
+
+For the input `Mandazi` and `20` the output is:
+
+```
+Item: Mandazi
+Price: KSh 20
+```', 'item = input("Item: ")
+price = input("Price: ")
+# print the receipt
+', 'Mandazi
+20', '["You need two print() calls.","print(\"Item: \" + item) prints the first line."]'::jsonb, 4)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E05', 't1', 'io', 'Mandazi for 20', 'Mandazi
+20', null, 'Item: Mandazi
+Price: KSh 20', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E05', 't2', 'io', 'Chapati for 30', 'Chapati
+30', null, 'Item: Chapati
+Price: KSh 30', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E05', 'h1', 'io', 'Two-word item', 'Uji wa wimbi
+15', null, 'Item: Uji wa wimbi
+Price: KSh 15', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.1-E05', 'item = input("Item: ")
+price = input("Price: ")
+print("Item: " + item)
+print("Price: KSh " + price)
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.1-E06', '10-3.1/first-programs', 'Write the date', 'core', 'Read a day, a month and a year (one per line) and print them as a date with slashes between them.
+
+For `25`, `12` and `2026` the output is:
+
+```
+25/12/2026
+```
+
+**Tip:** `print()` can take several values and a `sep` that goes between them: `print(a, b, sep="-")`.', 'day = input()
+month = input()
+year = input()
+print(day, month, year)
+', '25
+12
+2026', '["Right now print() puts spaces between the values.","Add sep=\"/\" inside print()."]'::jsonb, 5)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E06', 't1', 'io', 'Christmas 2026', '25
+12
+2026', null, '25/12/2026', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E06', 't2', 'io', 'Madaraka Day', '1
+6
+2027', null, '1/6/2027', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E06', 'h1', 'io', 'Leading zeros kept', '05
+01
+2027', null, '05/01/2027', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.1-E06', 'day = input()
+month = input()
+year = input()
+print(day, month, year, sep="/")
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.1-E07', '10-3.1/first-programs', 'Fix the age bug', 'core', 'This program should say how old someone will be next year, but it crashes with a **TypeError**. Run it, read the error, and fix it.
+
+For the input `15` the output is:
+
+```
+Next year you will be 16
+```', 'age = input("How old are you? ")
+print("Next year you will be " + age + 1)
+', '15', '["input() always gives text. Text and a number can’t be added.","Turn the input into a number with int(), then use an f-string: f\"Next year you will be {age + 1}\""]'::jsonb, 6)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E07', 't1', 'io', '15 becomes 16', '15', null, 'Next year you will be 16', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E07', 't2', 'io', '9 becomes 10', '9', null, 'Next year you will be 10', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E07', 'h1', 'io', 'Age 99', '99', null, 'Next year you will be 100', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.1-E07', 'age = int(input("How old are you? "))
+print(f"Next year you will be {age + 1}")
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.1-E08', '10-3.1/first-programs', 'Initials', 'challenge', 'Read a first name and a surname (one per line) and print the initials in capitals with a full stop after each.
+
+For `brian` and `kiprotich` the output is:
+
+```
+B.K.
+```
+
+**Tip:** `name[0]` is the first letter of `name`, and `"a".upper()` gives `"A"`.', 'first = input()
+surname = input()
+', 'brian
+kiprotich', '["first[0] is the first letter.","Join them: first[0].upper() + \".\" + surname[0].upper() + \".\""]'::jsonb, 7)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E08', 't1', 'io', 'brian kiprotich', 'brian
+kiprotich', null, 'B.K.', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E08', 't2', 'io', 'Already capitals', 'Amina
+Chebet', null, 'A.C.', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.1-E08', 'h1', 'io', 'Mixed case', 'zawadi
+Wanjiku', null, 'Z.W.', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.1-E08', 'first = input()
+surname = input()
+print(first[0].upper() + "." + surname[0].upper() + ".")
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
 insert into public.sub_strands (id, strand_id, code, title, mode, outcomes, sort) values ('10-3.2', '10-3.0', '3.2', 'Program Development', 'lab', '["Describe the stages of program development","Express a solution as an algorithm, pseudocode or flowchart","Turn an algorithm into a working, tested program"]'::jsonb, 201)
   on conflict (id) do update set strand_id = excluded.strand_id, code = excluded.code, title = excluded.title, mode = excluded.mode, outcomes = excluded.outcomes, sort = excluded.sort;
 insert into public.units (id, sub_strand_id, title, lesson_md, sort) values ('10-3.2/algorithms', '10-3.2', 'From problem to program', 'Good programs are planned before they are typed. The **program development cycle** has these stages:
@@ -243,6 +385,130 @@ insert into public.test_cases (exercise_code, key, kind, label, stdin, call, exp
   on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
 insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.2-E03', 'm = int(input())
 print(f"{m // 60} hours {m % 60} minutes")
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.2-E04', '10-3.2/algorithms', 'Fence the shamba', 'core', 'A farmer wants to fence a rectangular shamba. Read the length and the width in metres (whole numbers) and print how many metres of fence are needed.
+
+**Perimeter** = 2 × (length + width)
+
+For `30` and `20` the output is `100`.', 'length = int(input())
+width = int(input())
+', '30
+20', '["Work out the perimeter, then print it.","print(2 * (length + width))"]'::jsonb, 3)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E04', 't1', 'io', '30 by 20', '30
+20', null, '100', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E04', 't2', 'io', 'Square 15', '15
+15', null, '60', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E04', 'h1', 'io', 'Long narrow plot', '120
+5', null, '250', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.2-E04', 'length = int(input())
+width = int(input())
+print(2 * (length + width))
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.2-E05', '10-3.2/algorithms', 'Matatu trips', 'core', 'A school matatu carries **14** learners at a time. Read the number of learners going on a trip and print how many trips are needed.
+
+Think it through first: 14 learners need 1 trip, 15 learners need 2, 28 need 2, 29 need 3.
+
+For `30` the output is `3`.', 'learners = int(input())
+', '30', '["learners // 14 rounds down, but a part-full matatu still needs a trip.","Adding 13 before dividing rounds up: (learners + 13) // 14"]'::jsonb, 4)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E05', 't1', 'io', '30 learners', '30', null, '3', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E05', 't2', 'io', 'Exactly 28', '28', null, '2', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E05', 'h1', 'io', 'One over a full load', '15', null, '2', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E05', 'h2', 'io', 'Just one learner', '1', null, '1', null, true, 1, 3)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E05', 'h3', 'io', 'Exactly 14', '14', null, '1', null, true, 1, 4)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.2-E05', 'learners = int(input())
+print((learners + 13) // 14)
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.2-E06', '10-3.2/algorithms', 'Average speed', 'core', 'A bus travels from Bomet to Nairobi. Read the distance in kilometres and the time in hours (both can have decimals) and print the average speed in km/h, rounded to 1 decimal place.
+
+**Speed** = distance ÷ time
+
+For `230` and `4` the output is `57.5`.', 'distance = float(input())
+time = float(input())
+', '230
+4', '["speed = distance / time","print(round(speed, 1))"]'::jsonb, 5)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E06', 't1', 'io', '230 km in 4 hours', '230
+4', null, '57.5', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E06', 't2', 'io', '100 km in 1.5 hours', '100
+1.5', null, '66.7', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E06', 'h1', 'io', 'Short trip', '12.5
+0.25', null, '50.0', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.2-E06', 'distance = float(input())
+time = float(input())
+print(round(distance / time, 1))
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.2-E07', '10-3.2/algorithms', 'From pseudocode', 'core', 'Turn this pseudocode into Python.
+
+```
+START
+  INPUT n
+  total ← n × (n + 1) ÷ 2
+  OUTPUT total
+STOP
+```
+
+It adds up all the whole numbers from 1 to n. Print `total` as a whole number: for `10` the output is `55`.', '# Write the program from the pseudocode
+', '10', '["n = int(input())","Use // so the answer stays a whole number: n * (n + 1) // 2"]'::jsonb, 6)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E07', 't1', 'io', 'n is 10', '10', null, '55', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E07', 't2', 'io', 'n is 100', '100', null, '5050', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E07', 'h1', 'io', 'n is 1', '1', null, '1', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E07', 'h2', 'io', 'n is 7', '7', null, '28', null, true, 1, 3)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.2-E07', 'n = int(input())
+total = n * (n + 1) // 2
+print(total)
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.2-E08', '10-3.2/algorithms', 'Journey time', 'challenge', 'Read a distance in km and a speed in km/h (whole numbers) and print how long the journey takes in hours and minutes, rounding down to the whole minute.
+
+For `150` km at `60` km/h the output is:
+
+```
+2 hours 30 minutes
+```
+
+Plan it before you code: work out the total minutes first.', 'distance = int(input())
+speed = int(input())
+', '150
+60', '["Total minutes = distance × 60 ÷ speed. Use // to round down.","Then hours = minutes // 60 and the rest = minutes % 60."]'::jsonb, 7)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E08', 't1', 'io', '150 km at 60', '150
+60', null, '2 hours 30 minutes', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E08', 't2', 'io', 'Under an hour', '20
+80', null, '0 hours 15 minutes', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E08', 'h1', 'io', 'Rounds down', '100
+70', null, '1 hours 25 minutes', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.2-E08', 'h2', 'io', 'Whole hours', '240
+80', null, '3 hours 0 minutes', null, true, 1, 3)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.2-E08', 'distance = int(input())
+speed = int(input())
+minutes = distance * 60 // speed
+print(f"{minutes // 60} hours {minutes % 60} minutes")
 ')
   on conflict (exercise_code) do update set solution = excluded.solution;
 insert into public.sub_strands (id, strand_id, code, title, mode, outcomes, sort) values ('10-3.3', '10-3.0', '3.3', 'Identifiers and Operators', 'lab', '["Name identifiers following the rules of the language","Use data types: int, float, str and bool","Apply arithmetic, relational and logical operators"]'::jsonb, 202)
@@ -385,6 +651,114 @@ yes', null, 'False', null, true, 1, 3)
 insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.3-E04', 'age = int(input())
 has_id = input()
 print(age >= 18 and has_id == "yes")
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.3-E05', '10-3.3/variables-operators', 'Even or odd', 'core', 'Read a whole number and print `True` if it is even, or `False` if it is odd. Use the **modulus** operator `%` and a comparison, not an if statement.
+
+For `8` the output is `True`.', 'n = int(input())
+', '8', '["n % 2 is the remainder when n is divided by 2.","print(n % 2 == 0)"]'::jsonb, 4)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E05', 't1', 'io', '8 is even', '8', null, 'True', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E05', 't2', 'io', '7 is odd', '7', null, 'False', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E05', 'h1', 'io', 'Zero is even', '0', null, 'True', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E05', 'h2', 'io', 'Negative odd', '-3', null, 'False', null, true, 1, 3)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.3-E05', 'n = int(input())
+print(n % 2 == 0)
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.3-E06', '10-3.3/variables-operators', 'Can they borrow a book?', 'core', 'The library lends a book only if the learner **has a library card** and has **fewer than 3 books** out already.
+
+Read `yes` or `no` (has a card?), then the number of books they have out. Print `True` or `False` using `and`.
+
+For `yes` and `1` the output is `True`.', 'card = input()
+books = int(input())
+', 'yes
+1', '["card == \"yes\" is True or False.","print(card == \"yes\" and books < 3)"]'::jsonb, 5)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E06', 't1', 'io', 'Card and 1 book', 'yes
+1', null, 'True', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E06', 't2', 'io', 'No card', 'no
+0', null, 'False', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E06', 't3', 'io', 'Card but 3 books', 'yes
+3', null, 'False', null, false, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E06', 'h1', 'io', 'Card and 2 books', 'yes
+2', null, 'True', null, true, 1, 3)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E06', 'h2', 'io', 'No card and many books', 'no
+5', null, 'False', null, true, 1, 4)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.3-E06', 'card = input()
+books = int(input())
+print(card == "yes" and books < 3)
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.3-E07', '10-3.3/variables-operators', 'M-Pesa balance', 'core', 'Read three whole numbers: a starting balance, an amount received, and an amount sent. Update `balance` using the **assignment operators** `+=` and `-=`, then print it.
+
+For `500`, `1200` and `300` the output is `1400`.', 'balance = int(input())
+received = int(input())
+sent = int(input())
+# update balance with += and -=
+print(balance)
+', '500
+1200
+300', '["balance += received adds to balance.","Then balance -= sent."]'::jsonb, 6)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E07', 't1', 'io', 'Receive then send', '500
+1200
+300', null, '1400', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E07', 't2', 'io', 'Nothing received', '1000
+0
+250', null, '750', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E07', 'h1', 'io', 'Send everything', '200
+300
+500', null, '0', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E07', 'h2', 'assert', 'Uses += and -=', '1
+1
+1', null, null, 'assert "+=" in __source__ and "-=" in __source__, "Update balance with += and -="', true, 1, 3)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.3-E07', 'balance = int(input())
+received = int(input())
+sent = int(input())
+balance += received
+balance -= sent
+print(balance)
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.3-E08', '10-3.3/variables-operators', 'Is it a valid identifier?', 'challenge', 'A variable name (an **identifier**) must start with a letter or `_`, can only contain letters, digits and `_`, and can''t be a Python keyword like `if` or `for`.
+
+Read a word and print `True` if it can be used as a variable name, otherwise `False`.
+
+**Tip:** `"total".isidentifier()` checks the first two rules. For keywords, `import keyword` gives you `keyword.iskeyword(word)`.', 'import keyword
+
+word = input()
+', 'total_marks', '["Both rules must hold, so use and.","Keywords fail, so use not keyword.iskeyword(word)."]'::jsonb, 7)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E08', 't1', 'io', 'total_marks', 'total_marks', null, 'True', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E08', 't2', 'io', 'Starts with a digit', '2nd_term', null, 'False', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E08', 't3', 'io', 'A keyword', 'while', null, 'False', null, false, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E08', 'h1', 'io', 'Starts with underscore', '_count', null, 'True', null, true, 1, 3)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E08', 'h2', 'io', 'Contains a hyphen', 'first-name', null, 'False', null, true, 1, 4)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.3-E08', 'h3', 'io', 'Keyword in capitals is fine', 'If', null, 'True', null, true, 1, 5)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.3-E08', 'import keyword
+
+word = input()
+print(word.isidentifier() and not keyword.iskeyword(word))
 ')
   on conflict (exercise_code) do update set solution = excluded.solution;
 insert into public.sub_strands (id, strand_id, code, title, mode, outcomes, sort) values ('10-3.4', '10-3.0', '3.4', 'Control Structures', 'lab', '["Use sequence, selection and iteration in programs","Write if, if-else and if-elif-else statements","Use for and while loops with break and continue"]'::jsonb, 203)
@@ -651,6 +1025,116 @@ for d in range(2, n):
         break
 else:
     print("Prime")
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.4-E07', '10-3.4/loops', 'Countdown', 'core', 'Read a whole number n and count down from n to 1, one number per line, then print `Liftoff!`.
+
+For `3` the output is:
+
+```
+3
+2
+1
+Liftoff!
+```', 'n = int(input())
+', '3', '["range(n, 0, -1) counts down from n to 1.","Print Liftoff! after the loop, not inside it."]'::jsonb, 4)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.4-E07', 't1', 'io', 'From 3', '3', null, '3
+2
+1
+Liftoff!', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.4-E07', 't2', 'io', 'From 1', '1', null, '1
+Liftoff!', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.4-E07', 'h1', 'io', 'From 0', '0', null, 'Liftoff!', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.4-E07', 'n = int(input())
+for i in range(n, 0, -1):
+    print(i)
+print("Liftoff!")
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.4-E08', '10-3.4/loops', 'Harambee', 'challenge', 'Read n and print the numbers from 1 to n, one per line, but:
+
+- for multiples of 3 print `Hara`
+- for multiples of 5 print `mbee`
+- for multiples of both 3 and 5 print `Harambee`
+
+For `5` the output is:
+
+```
+1
+2
+Hara
+4
+mbee
+```', 'n = int(input())
+', '15', '["Check “both” first: if i % 15 == 0.","Then elif i % 3 == 0, elif i % 5 == 0, else print the number."]'::jsonb, 5)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.4-E08', 't1', 'io', 'Up to 5', '5', null, '1
+2
+Hara
+4
+mbee', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.4-E08', 't2', 'io', 'Up to 15', '15', null, '1
+2
+Hara
+4
+mbee
+Hara
+7
+8
+Hara
+mbee
+11
+Hara
+13
+14
+Harambee', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.4-E08', 'h1', 'io', 'Up to 30 ends with Harambee', '30', null, '1
+2
+Hara
+4
+mbee
+Hara
+7
+8
+Hara
+mbee
+11
+Hara
+13
+14
+Harambee
+16
+17
+Hara
+19
+mbee
+Hara
+22
+23
+Hara
+mbee
+26
+Hara
+28
+29
+Harambee', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.4-E08', 'n = int(input())
+for i in range(1, n + 1):
+    if i % 15 == 0:
+        print("Harambee")
+    elif i % 3 == 0:
+        print("Hara")
+    elif i % 5 == 0:
+        print("mbee")
+    else:
+        print(i)
 ')
   on conflict (exercise_code) do update set solution = excluded.solution;
 insert into public.sub_strands (id, strand_id, code, title, mode, outcomes, sort) values ('10-3.5', '10-3.0', '3.5', 'Containers', 'lab', '["Use lists, tuples, dictionaries and sets","Search a container with sequential and binary search","Sort data and use a list as a stack or queue"]'::jsonb, 204)
@@ -921,6 +1405,32 @@ insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.
     return len(stack) == 0
 ')
   on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.5-E08', '10-3.5/search-sort', 'Top of the class', 'core', 'Complete `top_learner(marks)`. `marks` is a dictionary of learner names and marks. Return the **name** of the learner with the highest mark. If two learners tie, return the one that comes first in the dictionary.
+
+```python
+top_learner({"Amina": 72, "Brian": 85, "Cynthia": 64})   # "Brian"
+```', 'def top_learner(marks):
+    pass
+', null, '["Keep track of the best name and the best mark as you loop with for name in marks:","Only replace the best when a mark is greater than (not equal to) the best so far."]'::jsonb, 4)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.5-E08', 't1', 'function', 'Brian has the top mark', null, 'top_learner({"Amina": 72, "Brian": 85, "Cynthia": 64})', '"Brian"', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.5-E08', 't2', 'function', 'Only one learner', null, 'top_learner({"Zawadi": 50})', '"Zawadi"', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.5-E08', 'h1', 'function', 'A tie keeps the first', null, 'top_learner({"Faith": 90, "George": 90, "Hellen": 70})', '"Faith"', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.5-E08', 'h2', 'function', 'Top mark is last', null, 'top_learner({"Ian": 10, "Joy": 20, "Kevin": 99})', '"Kevin"', null, true, 1, 3)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.5-E08', 'def top_learner(marks):
+    best_name = None
+    best_mark = None
+    for name in marks:
+        if best_mark is None or marks[name] > best_mark:
+            best_name = name
+            best_mark = marks[name]
+    return best_name
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
 insert into public.sub_strands (id, strand_id, code, title, mode, outcomes, sort) values ('10-3.6', '10-3.0', '3.6', 'Functions', 'lab', '["Distinguish built-in and user-defined functions","Pass parameters and return values","Explain local and global scope and build modular programs"]'::jsonb, 205)
   on conflict (id) do update set strand_id = excluded.strand_id, code = excluded.code, title = excluded.title, mode = excluded.mode, outcomes = excluded.outcomes, sort = excluded.sort;
 insert into public.units (id, sub_strand_id, title, lesson_md, sort) values ('10-3.6/functions', '10-3.6', 'Writing functions', 'A **function** is a named block of code that does one job. Python has **built-in** functions such as `print()`, `len()` and `round()`. You write **user-defined** functions with `def`.
@@ -1051,6 +1561,90 @@ def status(total, payments):
     if b > 0:
         return f"Owing KSh {b}"
     return f"Overpaid KSh {abs(b)}"
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.6-E05', '10-3.6/functions', 'Shillings to dollars', 'core', 'Complete `to_usd(ksh, rate)`. It returns the amount in US dollars, rounded to 2 decimal places. `rate` is how many shillings make one dollar and should **default to 129**.
+
+```python
+to_usd(1290)        # 10.0
+to_usd(500, 125)    # 4.0
+```', 'def to_usd(ksh):
+    pass
+', null, '["Add the parameter with a default value: def to_usd(ksh, rate=129):","return round(ksh / rate, 2)"]'::jsonb, 4)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E05', 't1', 'function', 'Default rate', null, 'to_usd(1290)', '10.0', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E05', 't2', 'function', 'Given rate', null, 'to_usd(500, 125)', '4.0', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E05', 'h1', 'function', 'Rounds to 2 places', null, 'to_usd(1000)', '7.75', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.6-E05', 'def to_usd(ksh, rate=129):
+    return round(ksh / rate, 2)
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.6-E06', '10-3.6/functions', 'Average of a list', 'core', 'Complete `average(nums)`. Return the average of the numbers in the list, rounded to 2 decimal places. For an **empty list**, return `0` instead of crashing.
+
+```python
+average([70, 80, 90])   # 80.0
+average([])             # 0
+```', 'def average(nums):
+    pass
+', null, '["sum(nums) / len(nums) gives the average.","Check if len(nums) == 0 first and return 0."]'::jsonb, 5)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E06', 't1', 'function', 'Three marks', null, 'average([70, 80, 90])', '80.0', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E06', 't2', 'function', 'Empty list', null, 'average([])', '0', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E06', 'h1', 'function', 'Rounds to 2 places', null, 'average([1, 2, 2])', '1.67', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E06', 'h2', 'function', 'One number', null, 'average([45])', '45.0', null, true, 1, 3)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.6-E06', 'def average(nums):
+    if len(nums) == 0:
+        return 0
+    return round(sum(nums) / len(nums), 2)
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.6-E07', '10-3.6/functions', 'Return, don’t print', 'core', '`double(n)` **prints** the answer, so the program below can''t use it and crashes. Change `double` so it **returns** the answer instead.
+
+When it works, the program prints `14`.', 'def double(n):
+    print(n * 2)
+
+result = double(5) + 4
+print(result)
+', null, '["A function that only prints gives back None.","Replace print(n * 2) with return n * 2."]'::jsonb, 6)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E07', 't1', 'io', 'The program prints 14', '', null, '14', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E07', 't2', 'function', 'double(7) returns 14', null, 'double(7)', '14', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E07', 'h1', 'function', 'double(0) returns 0', null, 'double(0)', '0', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.6-E07', 'def double(n):
+    return n * 2
+
+result = double(5) + 4
+print(result)
+')
+  on conflict (exercise_code) do update set solution = excluded.solution;
+insert into public.exercises (code, unit_id, title, difficulty, prompt_md, starter_code, sample_input, hints, sort) values ('CS10.3.6-E08', '10-3.6/functions', 'Factorial by recursion', 'challenge', 'The **factorial** of n is n × (n − 1) × … × 1, and the factorial of 0 is 1. So `factorial(4)` is 4 × 3 × 2 × 1 = 24.
+
+Write `factorial(n)` using **recursion**: the function calls itself with a smaller number until it reaches 0.', 'def factorial(n):
+    pass
+', null, '["The base case: if n == 0, return 1.","Otherwise return n * factorial(n - 1)."]'::jsonb, 7)
+  on conflict (code) do update set unit_id = excluded.unit_id, title = excluded.title, difficulty = excluded.difficulty, prompt_md = excluded.prompt_md, starter_code = excluded.starter_code, sample_input = excluded.sample_input, hints = excluded.hints, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E08', 't1', 'function', 'factorial(4)', null, 'factorial(4)', '24', null, false, 1, 0)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E08', 't2', 'function', 'factorial(0)', null, 'factorial(0)', '1', null, false, 1, 1)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E08', 'h1', 'function', 'factorial(10)', null, 'factorial(10)', '3628800', null, true, 1, 2)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.test_cases (exercise_code, key, kind, label, stdin, call, expected, check_code, hidden, weight, sort) values ('CS10.3.6-E08', 'h2', 'assert', 'Uses recursion', null, null, null, 'assert __source__.count("factorial(") >= 2, "factorial should call itself"', true, 1, 3)
+  on conflict (exercise_code, key) do update set kind = excluded.kind, label = excluded.label, stdin = excluded.stdin, call = excluded.call, expected = excluded.expected, check_code = excluded.check_code, hidden = excluded.hidden, weight = excluded.weight, sort = excluded.sort;
+insert into public.exercise_solutions (exercise_code, solution) values ('CS10.3.6-E08', 'def factorial(n):
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
 ')
   on conflict (exercise_code) do update set solution = excluded.solution;
 insert into public.grades (level, title, status) values (11, 'Grade 11', 'planned')

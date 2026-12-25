@@ -6,7 +6,7 @@ export interface TestCase {
   kind: TestKind
   /** Short description shown to the learner, e.g. "A mark of 85 gives A". */
   label: string
-  /** io: lines fed to input(). */
+  /** Lines fed to input() while the program runs (any kind). */
   stdin?: string
   /** function: a Python expression evaluated after the program runs, e.g. "area(3, 4)". */
   call?: string

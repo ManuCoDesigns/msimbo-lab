@@ -1,4 +1,5 @@
 import type { Grade } from './types'
+import { grade10Extra } from './grade10.extra'
 
 /**
  * Grade 10 Computer Science, mapped to the KICD Senior School curriculum design (2024).
@@ -892,6 +893,14 @@ Split a big problem into small functions that each do one thing and can be teste
       ],
     },
   ],
+}
+
+// More practice: add the extra exercises to the last unit of each sub-strand.
+for (const strand of grade10.strands) {
+  for (const sub of strand.subStrands) {
+    const extra = grade10Extra[sub.code]
+    if (extra && sub.units.length) sub.units[sub.units.length - 1].exercises.push(...extra)
+  }
 }
 
 function theory(code: string, title: string, outcomes: string[]) {

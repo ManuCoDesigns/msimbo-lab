@@ -176,10 +176,10 @@ def msimbo_grade(code, tests_json):
             ok = r["error"] is None and got == want
             results.append({"id": t["id"], "passed": ok, "got": got, "expected": want, "error": r["error"]})
         elif kind == "function":
-            r = _msimbo_exec(code, "", call=t.get("call"), expected=t.get("expected"))
+            r = _msimbo_exec(code, t.get("stdin", ""), call=t.get("call"), expected=t.get("expected"))
             results.append({"id": t["id"], "passed": bool(r["passed"]), "got": r["value"], "expected": t.get("expected"), "error": r["error"]})
         elif kind == "assert":
-            r = _msimbo_exec(code, "", after=t.get("check"))
+            r = _msimbo_exec(code, t.get("stdin", ""), after=t.get("check"))
             results.append({"id": t["id"], "passed": bool(r["passed"]) and r["error"] is None, "got": None, "expected": None, "error": r["error"]})
         else:
             results.append({"id": t.get("id"), "passed": False, "got": None, "expected": None, "error": {"type": "ConfigError", "message": "Unknown test kind", "line": None, "stage": "check", "trace": ""}})
