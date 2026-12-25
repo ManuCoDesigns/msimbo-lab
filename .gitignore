@@ -1,0 +1,11 @@
+node_modules
+dist
+dev-dist
+.env
+.env.local
+public/pyodide
+*.log
+.DS_Store
+supabase/.temp
+dist-preview
+.netlify

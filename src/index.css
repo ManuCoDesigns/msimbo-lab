@@ -1,0 +1,198 @@
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/caveat/latin-600.css';
+@import '@fontsource/caveat/latin-700.css';
+@import 'tailwindcss';
+
+/*
+  Msimbo Lab design tokens.
+  The lab borrows from the Kenyan exercise book: ruled blue lines, a red margin,
+  Bic-blue ink for actions, and a teacher's green tick and red cross for marking.
+*/
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+
+  --color-paper: #f6f8fc;
+  --color-sheet: #ffffff;
+  --color-ink: #18213f;
+  --color-ink-2: #4a5577;
+  --color-ink-3: #7c86a5;
+  --color-rule: #d3e0f2;
+  --color-rule-strong: #a9c0e2;
+  --color-margin: #d9473f;
+  --color-pen: #2346c8;
+  --color-pen-deep: #1a3496;
+  --color-pen-wash: #e8edfc;
+  --color-tick: #1e8a57;
+  --color-tick-wash: #e3f4eb;
+  --color-amber: #b86e0b;
+  --color-amber-wash: #fbf0df;
+  --color-cross-wash: #fbe7e5;
+
+  --color-ee: #1e8a57;
+  --color-me: #2346c8;
+  --color-ae: #b86e0b;
+  --color-be: #d9473f;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --shadow-lift: 0 1px 0 rgb(24 33 63 / 0.04), 0 8px 24px -12px rgb(24 33 63 / 0.18);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+  /* Learners must see exactly what to type: no >= → ≥ ligatures in code. */
+  code, kbd, pre, .font-mono, .cm-editor {
+    font-variant-ligatures: none;
+    font-feature-settings: 'liga' 0, 'calt' 0;
+  }
+  ::selection {
+    background: #c7d4fb;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-pen);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Exercise-book paper: blue rules every 28px with a red margin line. */
+  .ruled {
+    background-color: var(--color-sheet);
+    background-image:
+      linear-gradient(to right, transparent 39px, var(--color-margin) 39px, var(--color-margin) 40px, transparent 40px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--color-rule) 27px, var(--color-rule) 28px);
+    background-position: 0 0, 0 12px;
+  }
+  /* Softer version for cards that hold mixed text sizes. */
+  .ruled-soft {
+    background-color: var(--color-sheet);
+    background-image:
+      linear-gradient(to right, transparent 39px, var(--color-margin) 39px, var(--color-margin) 40px, transparent 40px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgb(211 224 242 / 0.45) 27px, rgb(211 224 242 / 0.45) 28px);
+  }
+  .ruled-light {
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgb(211 224 242 / 0.55) 27px, rgb(211 224 242 / 0.55) 28px);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] px-4 h-10 text-[15px] font-semibold transition-colors select-none whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-pen {
+    @apply bg-pen text-white hover:bg-pen-deep;
+  }
+  .btn-tick {
+    @apply bg-tick text-white hover:brightness-95;
+  }
+  .btn-ghost {
+    @apply text-ink-2 hover:bg-pen-wash hover:text-pen;
+  }
+  .btn-line {
+    @apply border border-rule-strong bg-sheet text-ink hover:border-pen hover:text-pen;
+  }
+
+  .field {
+    @apply w-full h-11 rounded-[var(--radius-control)] border border-rule-strong bg-sheet px-3.5 text-[15px] text-ink placeholder:text-ink-3 outline-none transition-[border-color,box-shadow];
+  }
+  .field:focus {
+    border-color: var(--color-pen);
+    box-shadow: 0 0 0 3px rgb(35 70 200 / 0.15);
+  }
+
+  .card {
+    @apply bg-sheet rounded-[var(--radius-card)] border border-rule;
+  }
+
+  .hand {
+    font-family: var(--font-hand);
+  }
+
+  /* Lesson and task text */
+  .prose-lab {
+    @apply text-[15.5px] leading-[1.7] text-ink;
+    max-width: 68ch;
+  }
+  .prose-lab > * + * {
+    margin-top: 0.9em;
+  }
+  .prose-lab h2 {
+    @apply text-xl font-bold mt-8;
+  }
+  .prose-lab h3 {
+    @apply text-[17px] font-bold mt-7;
+  }
+  .prose-lab strong {
+    @apply font-semibold;
+  }
+  .prose-lab ul {
+    @apply list-disc pl-5 space-y-1;
+  }
+  .prose-lab ol {
+    @apply list-decimal pl-5 space-y-1.5;
+  }
+  .prose-lab li::marker {
+    color: var(--color-ink-3);
+  }
+  .prose-lab :not(pre) > code {
+    @apply font-mono text-[0.86em] bg-pen-wash text-pen-deep rounded-md px-1.5 py-0.5;
+  }
+  .prose-lab pre {
+    @apply font-mono text-[13.5px] leading-6 bg-paper border border-rule rounded-xl px-4 py-3 overflow-x-auto;
+  }
+  .prose-lab table {
+    @apply w-full text-[14px] border-collapse;
+  }
+  .prose-lab th {
+    @apply text-left font-semibold text-ink-2 border-b-2 border-rule-strong py-2 pr-4;
+  }
+  .prose-lab td {
+    @apply border-b border-rule py-2 pr-4 align-top;
+  }
+}
+
+/* The one orchestrated moment: a tick drawn by the teacher's pen when every check passes. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: draw 0.55s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.pulse-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}

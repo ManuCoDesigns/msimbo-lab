@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type-check and build
+        run: npm run build
+      - name: Unit tests
+        run: npm test
+      - name: Every reference solution passes its tests
+        run: npm run check:content
+      - name: Seed file is up to date
+        run: |
+          npm run build:seed
+          git diff --exit-code supabase/seed.sql || (echo "Run npm run build:seed and commit supabase/seed.sql" && exit 1)

@@ -1,0 +1,12 @@
+# Minimal Supabase CLI config for local development. `npx supabase start` fills in the defaults.
+project_id = "msimbo-lab"
+
+[auth]
+site_url = "http://localhost:5173"
+
+[auth.email]
+# Learners sign in with class code + admission number + PIN (an internal address), so no confirmation mail.
+enable_confirmations = false
+
+[functions.grade]
+verify_jwt = true
