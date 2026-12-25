@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Flame } from 'lucide-react'
+import { ArrowRight, Clock, Flame } from 'lucide-react'
 import { AppShell } from '../components/AppShell'
 import { LevelBadge, Meter } from '../components/ui'
 import { allExercises, exercisesOf, findExercise, labSubStrands } from '../content'
@@ -8,6 +8,8 @@ import { grade10 } from '../content'
 import { quizCode } from '../content/quizzes'
 import { streak, useProgress } from '../lib/progress'
 import { useSession } from '../lib/session'
+import { mmss, useMyOpenCats } from '../lib/cats'
+import { useNow } from '../lib/live'
 
 export function LearnHome() {
   const { profile } = useSession()
@@ -20,6 +22,7 @@ export function LearnHome() {
   const nextRef = next && findExercise(next.code)
   const days = streak(state.days)
   const firstName = profile?.fullName.split(' ')[0] ?? ''
+  const cats = useMyOpenCats(profile?.mode === 'connected')
 
   return (
     <AppShell>
@@ -29,6 +32,8 @@ export function LearnHome() {
           {passed === 0 ? 'Start with your first program. It takes about two minutes.' : `You have passed ${passed} of ${list.length} exercises in Software Development.`}
         </p>
       </header>
+
+      {cats.length > 0 && <CatBanner cats={cats} />}
 
       {nextRef ? (
         <Link
@@ -124,5 +129,40 @@ export function LearnHome() {
         </aside>
       </section>
     </AppShell>
+  )
+}
+
+function CatBanner({ cats }: { cats: ReturnType<typeof useMyOpenCats> }) {
+  const now = useNow(1000)
+  return (
+    <ul className="mb-6 space-y-3">
+      {cats.map((c) => {
+        const left = c.endsAt ? new Date(c.endsAt).getTime() - now : null
+        const done = !!c.finishedAt || (left != null && left <= 0)
+        return (
+          <li key={c.id}>
+            <Link
+              to="/cat/$id"
+              params={{ id: c.id }}
+              className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[var(--radius-card)] border-2 border-ae/40 bg-amber-wash/60 px-5 py-4 hover:border-ae transition-colors"
+            >
+              <span className="grid place-items-center size-11 rounded-xl bg-ae text-white shrink-0">
+                <Clock size={22} aria-hidden />
+              </span>
+              <span className="flex-1 min-w-[180px]">
+                <span className="block text-[12.5px] font-semibold text-ae">{done ? 'CAT finished' : c.startedAt ? 'CAT in progress' : 'CAT open now'}</span>
+                <span className="block text-[18px] font-bold leading-tight">{c.title}</span>
+                <span className="block text-[13.5px] text-ink-2">
+                  {c.exercises.length} question{c.exercises.length === 1 ? '' : 's'} · {c.durationMin} minutes
+                </span>
+              </span>
+              <span className="btn btn-pen shrink-0">
+                {done ? 'See your scores' : c.startedAt ? `Continue · ${mmss(left ?? 0)} left` : 'Start'} <ArrowRight size={15} aria-hidden />
+              </span>
+            </Link>
+          </li>
+        )
+      })}
+    </ul>
   )
 }

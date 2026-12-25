@@ -9,6 +9,10 @@ const SubStrandPage = lazy(() => import('./routes/SubStrandPage').then((m) => ({
 const Workspace = lazy(() => import('./routes/Workspace').then((m) => ({ default: m.Workspace })))
 const ProgressPage = lazy(() => import('./routes/ProgressPage').then((m) => ({ default: m.ProgressPage })))
 const TeachDashboard = lazy(() => import('./routes/TeachDashboard').then((m) => ({ default: m.TeachDashboard })))
+const TeachLive = lazy(() => import('./routes/TeachLive').then((m) => ({ default: m.TeachLive })))
+const TeachCats = lazy(() => import('./routes/TeachCats').then((m) => ({ default: m.TeachCats })))
+const TeachCatResults = lazy(() => import('./routes/TeachCats').then((m) => ({ default: m.TeachCatResults })))
+const CatPage = lazy(() => import('./routes/CatPage').then((m) => ({ default: m.CatPage })))
 const TeachReport = lazy(() => import('./routes/TeachReport').then((m) => ({ default: m.TeachReport })))
 import { StaffSetup } from './routes/StaffSetup'
 import { NotFound } from './routes/NotFound'
@@ -55,6 +59,10 @@ const routes = [
   createRoute({ getParentRoute: () => rootRoute, path: '/progress', component: () => <Guard><ProgressPage /></Guard> }),
   createRoute({ getParentRoute: () => rootRoute, path: '/teach', component: () => <Guard staff><TeachDashboard /></Guard> }),
   createRoute({ getParentRoute: () => rootRoute, path: '/teach/report', component: () => <Guard staff><TeachReport /></Guard> }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/teach/live', component: () => <Guard staff><TeachLive /></Guard> }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/teach/cats', component: () => <Guard staff><TeachCats /></Guard> }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/teach/cats/$id', component: () => <Guard staff><TeachCatResults /></Guard> }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/cat/$id', component: () => <Guard><CatPage /></Guard> }),
 ]
 
 export const router = createRouter({

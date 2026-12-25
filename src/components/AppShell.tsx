@@ -1,6 +1,6 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import clsx from 'clsx'
-import { BookOpenText, ChartNoAxesColumn, House, LogOut, School, FileSpreadsheet, WifiOff, CloudUpload } from 'lucide-react'
+import { BookOpenText, ChartNoAxesColumn, House, LogOut, School, FileSpreadsheet, WifiOff, CloudUpload, Radio, Timer } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Logo } from './ui'
 import { isStaff, useSession } from '../lib/session'
@@ -15,7 +15,9 @@ const learnerNav = [
 
 const staffNav = [
   { to: '/teach', label: 'My class', icon: School, exact: true },
-  { to: '/teach/report', label: 'CBC report', icon: FileSpreadsheet },
+  { to: '/teach/live', label: 'Live lesson', short: 'Live', icon: Radio },
+  { to: '/teach/cats', label: 'CATs', icon: Timer },
+  { to: '/teach/report', label: 'CBC report', short: 'Report', icon: FileSpreadsheet },
   { to: '/learn/map', label: 'Curriculum', icon: BookOpenText },
 ] as const
 
@@ -111,7 +113,7 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
       <main className={clsx('mx-auto px-4 sm:px-6 lg:px-10 pt-6 lg:pt-10 pb-28 lg:pb-16 app-main', wide ? 'max-w-[1500px]' : 'max-w-[1120px]')}>{children}</main>
 
       {/* Mobile tab bar */}
-      <nav className="lg:hidden print:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-3 border-t border-rule bg-sheet/95 backdrop-blur pb-[env(safe-area-inset-bottom)]" aria-label="Main" data-bottom-nav>
+      <nav style={{ gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))` }} className="lg:hidden print:hidden fixed bottom-0 inset-x-0 z-30 grid border-t border-rule bg-sheet/95 backdrop-blur pb-[env(safe-area-inset-bottom)]" aria-label="Main" data-bottom-nav>
         {nav.map((n) => (
           <Link
             key={n.to}
@@ -119,7 +121,7 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
             className={clsx('flex flex-col items-center justify-center gap-0.5 h-16 text-[11.5px] font-medium', active(n.to, 'exact' in n && n.exact) ? 'text-pen' : 'text-ink-3')}
           >
             <n.icon size={20} aria-hidden />
-            {n.label}
+            {'short' in n ? n.short : n.label}
           </Link>
         ))}
       </nav>

@@ -41,7 +41,7 @@ export interface ClassData {
 
 // ---------- Sample class for practice mode ----------
 
-const NAMES = [
+export const SAMPLE_NAMES = [
   'Amina Chebet', 'Brian Kiprotich', 'Cynthia Wanjiru', 'Dennis Otieno', 'Esther Langat', 'Faith Njeri', 'George Mutai', 'Hellen Akinyi',
   'Ian Kibet', 'Joy Cherono', 'Kevin Omondi', 'Lilian Wambui', 'Moses Rotich', 'Naomi Atieno', 'Oscar Ngetich', 'Purity Jeptoo',
   'Quincy Mwangi', 'Rose Chepkirui', 'Samuel Koech', 'Tabitha Achieng', 'Victor Kiplagat', 'Winnie Nyambura', 'Yvonne Chelangat', 'Zack Ouma',
@@ -66,7 +66,7 @@ export function sampleClass(): { info: ClassInfo; rows: LearnerRow[] } {
   const subs = labSubStrands()
   const r = rng(20261212)
   const now = Date.now()
-  const rows = NAMES.map((name, i) => {
+  const rows = SAMPLE_NAMES.map((name, i) => {
     // Most learners have finished the early sub-strands and are part-way through a later one.
     const ability = 0.5 + r() * 0.5
     const pace = 3 + Math.floor(r() * 4) // sub-strands reached (3 to 6)
@@ -92,10 +92,30 @@ export function sampleClass(): { info: ClassInfo; rows: LearnerRow[] } {
 
 // ---------- Hook ----------
 
+const CLASS_KEY = 'msimbo:v1:class'
+
 export function useClassData(profile: Profile | null): ClassData {
   const sample = !supabase || profile?.mode !== 'connected'
   const [classes, setClasses] = useState<ClassInfo[]>([])
-  const [currentId, setCurrentId] = useState<string | null>(null)
+  // The class picked last stays picked across the teacher pages.
+  const [currentId, setCurrentIdRaw] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(CLASS_KEY)
+    } catch {
+      return null
+    }
+  })
+  const setCurrentId = useCallback((next: string | null | ((id: string | null) => string | null)) => {
+    setCurrentIdRaw((prev) => {
+      const id = typeof next === 'function' ? next(prev) : next
+      try {
+        if (id && id !== 'sample') localStorage.setItem(CLASS_KEY, id)
+      } catch {
+        /* storage unavailable */
+      }
+      return id
+    })
+  }, [])
   const [rows, setRows] = useState<LearnerRow[]>([])
   const [loading, setLoading] = useState(!sample)
   const [error, setError] = useState<string | null>(null)

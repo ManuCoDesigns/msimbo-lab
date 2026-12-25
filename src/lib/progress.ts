@@ -217,6 +217,39 @@ class ProgressStore {
     }
   }
 
+  /**
+   * A CAT answer. Always marked on the server (never queued): the database checks it against the
+   * learner's clock. Connection drops are retried a few times; a late answer comes back as an error.
+   */
+  async submitCat(catId: string, code: string, source: string, tests: TestCase[], results: TestResult[]): Promise<SubmitOutcome & { late?: boolean }> {
+    const visiblePassed = results.filter((r) => r.passed).length
+    const submittedAt = new Date().toISOString()
+    const body = { exercise_code: code, code: source, client_result: { passed: visiblePassed, total: tests.length, results }, submitted_at: submittedAt, cat_id: catId }
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const data = await gradeRemote(body)
+        const score = Number(data.score)
+        this.patch(code, (a) => ({
+          ...a,
+          submits: a.submits + 1,
+          bestScore: Math.max(a.bestScore, score),
+          passedAt: a.passedAt ?? (score >= 100 ? submittedAt : undefined),
+          lastCode: source,
+          history: [...a.history, { at: submittedAt, score, passed: data.passed, total: data.total, official: true }].slice(-30),
+        }))
+        return { score, official: true, queued: false, hidden: data.hidden ?? null }
+      } catch (err) {
+        if (err instanceof GraderHttpError) {
+          return { score: 0, official: false, queued: false, hidden: null, serverError: err.message, late: err.status === 409 }
+        }
+        if (attempt >= 3) {
+          return { score: 0, official: false, queued: false, hidden: null, serverError: 'No connection. Your answer was not sent. Check your internet and submit again.' }
+        }
+        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)))
+      }
+    }
+  }
+
   /** Records a quiz attempt for a theory sub-strand. Quizzes are marked on the device. */
   recordQuiz(code: string, subStrandId: string, score: number, answers: number[]) {
     const at = new Date().toISOString()
