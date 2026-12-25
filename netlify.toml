@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  # Pyodide ships its own wasm and stdlib files, so it is kept as a real package instead of bundled.
+  external_node_modules = ["pyodide"]
+  included_files = ["node_modules/pyodide/*"]

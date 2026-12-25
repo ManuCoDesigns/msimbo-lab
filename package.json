@@ -6,15 +6,14 @@
   "scripts": {
     "predev": "node scripts/copy-pyodide.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/copy-pyodide.mjs && node scripts/sync-harness.mjs",
+    "prebuild": "node scripts/copy-pyodide.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "oxlint",
     "check:content": "tsx scripts/check-content.ts",
     "build:seed": "tsx scripts/build-seed.ts",
     "test": "vitest run",
-    "deploy:functions": "supabase functions deploy grade",
-    "build:preview": "node scripts/sync-harness.mjs && tsc -b && cross-env VITE_ROUTER=hash vite build --outDir dist-preview && node -e \"require('fs').rmSync('dist-preview/pyodide',{recursive:true,force:true})\""
+    "build:preview": "tsc -b && cross-env VITE_ROUTER=hash vite build --outDir dist-preview && node -e \"require('fs').rmSync('dist-preview/pyodide',{recursive:true,force:true})\""
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",
@@ -40,6 +39,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",
+    "@netlify/functions": "^7.1.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",

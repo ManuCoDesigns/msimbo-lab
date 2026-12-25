@@ -1,8 +1,41 @@
 import { useSyncExternalStore } from 'react'
 import type { TestCase } from '../content/types'
 import type { TestResult } from '../grading/harness'
-import { FunctionsHttpError } from '@supabase/supabase-js'
 import { supabase } from './supabase'
+
+/** Where official marking runs: a Netlify Function by default (see netlify/functions/grade.mts). */
+const GRADER_URL = (import.meta.env?.VITE_GRADER_URL as string | undefined) || '/api/grade'
+
+/** The marker answered but refused or failed: don't queue, show its message. */
+class GraderHttpError extends Error {
+  status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
+interface GradeResponse {
+  score: number
+  passed: number
+  total: number
+  hidden: { passed: number; total: number } | null
+}
+
+/** Sends a submission to the marker. A network failure throws TypeError (the caller queues it). */
+async function gradeRemote(body: Record<string, unknown>): Promise<GradeResponse> {
+  const { data } = await supabase!.auth.getSession()
+  const token = data.session?.access_token
+  if (!token) throw new GraderHttpError(401, 'Sign in again to submit.')
+  const res = await fetch(GRADER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify(body),
+  })
+  const out = await res.json().catch(() => ({}))
+  if (!res.ok) throw new GraderHttpError(res.status, out.error ?? 'The server could not mark this submission.')
+  return out as GradeResponse
+}
 
 export interface HistoryEntry {
   at: string
@@ -168,23 +201,14 @@ class ProgressStore {
 
     const clientResult = { passed: visiblePassed, total: tests.length, results }
     try {
-      const { data, error } = await supabase.functions.invoke('grade', {
-        body: { exercise_code: code, code: source, client_result: clientResult, submitted_at: submittedAt },
-      })
-      if (error) throw error
+      const data = await gradeRemote({ exercise_code: code, code: source, client_result: clientResult, submitted_at: submittedAt })
       const score = Number(data.score)
       record(score, true, data.passed, data.total)
       return { score, official: true, queued: false, hidden: data.hidden ?? null }
     } catch (err) {
-      if (err instanceof FunctionsHttpError) {
-        // The server answered but couldn't grade (e.g. signed out, program too long). Don't queue.
-        let message = 'The server could not mark this submission.'
-        try {
-          message = (await err.context.json()).error ?? message
-        } catch {
-          /* keep default */
-        }
-        return { score: practiceScore, official: false, queued: false, hidden: null, serverError: message }
+      if (err instanceof GraderHttpError && err.status < 500) {
+        // The server answered but couldn't mark it (signed out, program too long, server fault). Don't queue.
+        return { score: practiceScore, official: false, queued: false, hidden: null, serverError: err.message }
       }
       this.enqueue({ exercise: code, code: source, clientResult, submittedAt })
       // Show progress now; the official score replaces it when the queue is sent.
@@ -233,10 +257,7 @@ class ProgressStore {
     const left: QueuedSubmission[] = []
     for (const q of queue) {
       try {
-        const { data, error } = await supabase.functions.invoke('grade', {
-          body: { exercise_code: q.exercise, code: q.code, client_result: q.clientResult, submitted_at: q.submittedAt },
-        })
-        if (error) throw error
+        const data = await gradeRemote({ exercise_code: q.exercise, code: q.code, client_result: q.clientResult, submitted_at: q.submittedAt })
         const score = Number(data.score)
         this.patch(q.exercise, (a) => ({
           ...a,
@@ -247,7 +268,7 @@ class ProgressStore {
         }))
       } catch (err) {
         // Keep it for later only if the problem was the connection.
-        if (!(err instanceof FunctionsHttpError)) left.push(q)
+        if (!(err instanceof GraderHttpError) || err.status >= 500) left.push(q)
       }
     }
     try {

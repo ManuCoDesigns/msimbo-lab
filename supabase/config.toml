@@ -8,5 +8,3 @@ site_url = "http://localhost:5173"
 # Learners sign in with class code + admission number + PIN (an internal address), so no confirmation mail.
 enable_confirmations = false
 
-[functions.grade]
-verify_jwt = true

@@ -10,7 +10,7 @@ A Python coding lab for Kenyan Senior School Computer Science (Grade 10, with Gr
 | --- | --- |
 | Curriculum | Grade 10 Strand 3.0 Software Development: 6 sub-strands, 8 lessons with runnable examples, 27 auto-graded exercises (72 checks, including hidden ones). Strands 1.0 and 2.0 listed with learning outcomes; quizzes come next. |
 | Coding | CodeMirror 6 editor, Python 3 (Pyodide) in a Web Worker, `input()` from a Program input box, 5-second limit for endless loops, error line highlighted, plain-English explanations of common errors. |
-| Marking | Visible checks run in the browser instantly. With accounts connected, the `grade` edge function re-runs every check, hidden ones included, and records the official score. |
+| Marking | Visible checks run in the browser instantly. With accounts connected, the `/api/grade` Netlify Function (Node.js + Pyodide) re-runs every check, hidden ones included, and records the official score. |
 | CBC levels | EE / ME / AE / BE per sub-strand from best scores, challenge exercises and hint use. Same rules in the browser (`src/lib/cbc.ts`) and the database (`recompute_competency`). Teachers can override with a reason. |
 | Teachers | Class heat map (learners by sub-strand), needs-attention list, learner drawer with submitted code and line comments, CBC report as CSV or print/PDF. |
 | Offline | Installable PWA. Python is cached after first use; submissions made offline are queued and sent on reconnect. |
@@ -59,15 +59,15 @@ To deploy on every push instead, connect the GitHub repo in the Netlify or Verce
 
    Then load the curriculum: open `supabase/seed.sql`, paste it into the Supabase SQL editor and run it. With `psql`, `psql "<connection string>" -f supabase/seed.sql` does the same.
 
-4. Deploy the grading function:
+4. Set up official marking. It runs as a Netlify Function (`netlify/functions/grade.mts`), because Supabase Edge Functions can't start Pyodide. The function proves itself to the database with a secret, so it needs no service-role key:
 
-   ```bash
-   npx supabase functions deploy grade
-   ```
+   - Make a random secret, e.g. `openssl rand -hex 32`.
+   - In the Supabase SQL editor: `insert into private.grader_keys (key_hash, note) values (encode(sha256(convert_to('<secret>', 'UTF8')), 'hex'), 'Netlify');`
+   - In Netlify, add the environment variables `GRADER_SECRET=<secret>`, `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`, then redeploy.
 
 5. First teacher: create an account on the Teacher tab, choose **Set up my school**, then **New class**. Write the class code on the board; learners use it once to create their account.
 
-> **Check the grading function first.** Pyodide takes about 2 seconds to start. Supabase Edge Functions limit CPU time per request, so test a submission right after deploying. If it times out, run the same harness in a small Node worker (Fly.io or Render) instead. The spec's risks section covers this.
+> Official marking needs the Netlify deploy. On Vercel or another host, the app still works, but submissions stay practice scores until a marking endpoint is set with `VITE_GRADER_URL`.
 
 ## Scripts
 
@@ -98,9 +98,10 @@ src/
   components/     App shell, code editor, markdown with runnable examples, UI parts
   routes/         Pages: welcome, learner home, curriculum, sub-strand, workspace, progress, teacher
 content-private/  Reference solutions and hidden checks
+netlify/
+  functions/      grade.mts: official marking (Node.js + Pyodide)
 supabase/
-  migrations/     Schema, Row Level Security, RPCs
-  functions/      grade (official marking)
+  migrations/     Schema, Row Level Security, RPCs, grader gateway
   seed.sql        Generated curriculum seed
 scripts/          Content check, seed builder, Pyodide copy, harness sync
 docs/             Project spec
@@ -109,6 +110,6 @@ docs/             Project spec
 ## Security model
 
 - Every table has Row Level Security. Learners read only their own work; teachers read only learners in their classes; schools never see each other.
-- Hidden checks and reference solutions can't be read by learners. They are graded only inside the edge function with the service role.
-- Scores are written only by the grading function (`record_graded_submission` can't be called from the browser).
+- Hidden checks and reference solutions can't be read by learners. Only the marking function can read hidden checks, through `grader_tests`, which requires its secret.
+- Scores are written only by the marking function (`grader_record` requires the secret; `record_graded_submission` can't be called from the browser at all).
 - New sign-ups are always learners. Staff roles come from creating a school or joining one with its staff code.
